@@ -82,9 +82,9 @@ Mod settings
  - `about`: short blurb about this community (512 chars)
  - `description`: a blob of markdown to describe purpose, enumerate rules, etc. (5000 chars)
  - `language`: primary language. `en`, `es`, `ru`, etc
- - `comment_sort`: default sort/display method for comments (e.g. `votes`, `trending`, `age`, `forum`)
  - `nsfw`: if this community is 18+, UI automatically tags all posts `nsfw`
- - `display`: RESERVED (for graphical layout in communities version >1.0)
+ - `comment_sort`: RESERVED - default sort/display method for comments (e.g. `votes`, `trending`, `age`, `forum`)
+ - `display`: RESERVED - graphical layout in communities (version >1.0)
 
 ## Operations
 
@@ -169,6 +169,18 @@ Must be submitted by an *admin* or the community *owner* account.
 
 
 ### Moderator actions
+
+#### Update settings
+
+```
+["updateSettings", {
+  "community": <community>, 
+  "settings": { <key:value>, ... }
+}]
+```
+
+Valid keys are `name`, `about`, `description`, `language`, `nsfw`.
+
 
 #### Add approved posters
 
