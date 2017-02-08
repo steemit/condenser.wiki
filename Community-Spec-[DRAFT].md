@@ -83,6 +83,8 @@ Mod settings
  - `description`: a blob of markdown to describe purpose, enumerate rules, etc. (5000 chars)
  - `language`: primary language. `en`, `es`, `ru`, etc
  - `nsfw`: if this community is 18+, UI automatically tags all posts `nsfw`
+ - `bg_color`: hex-encoded RGB value (e.g. `EEDDCC`)
+ - `bg_color2`: hex-encoded RGB value, if provided, creates a gradient
  - `comment_sort`: RESERVED - default sort/display method for comments (e.g. `votes`, `trending`, `age`, `forum`)
  - `display`: RESERVED - graphical layout in communities (version >1.0)
 
@@ -349,3 +351,90 @@ If a post is edited to name a different community, this change will be ignored. 
 - steemit.illegal
 - steemit.badtaste
 - steemit.abuse
+
+
+## SBDS prep
+
+As a first step and concept, we need to have SBDS handle basic feeds.
+
+SBDS should return all the metadata we need to render various post lists without us having to query steemd.
+
+Required metadata includes:
+
+ - title
+ - author
+ - permlink
+ - category (later, community)
+ - net_rshares (must be up-to-date! we will use it to derive pending payout)
+ - active_votes
+   - array of all votes: account, weight(%), rshares.
+   - OR, If not all votes, then aggregate stats, plus indication of current logged in user vote status
+ - json_metadata
+   - specifically, we need preview img URL
+ - post_preview
+   - requires us to clean & parse a post's body, perform certain transformations, and truncate it.
+   - a naive implementation can return first 1024 chars and we'll truncate it client-side
+ - is_nsfw
+ - comment_count (future: do not count comments by globally muted spam accounts)
+
+
+#### SBDS - basic post feeds
+
+1. Implement personalized "homepage" feed
+   - return posts from everyone you follow
+     - plus resteems by users you follow (should include their names in the response)
+   - sorted by creation date (OR *first* resteem date)
+
+2. Implement user public "blog" feed
+   - everything this user has posted
+     - plus everything they have resteemed
+
+
+#### SBDS - global content ranking feeds
+
+ - Implement trending/new/hot/promoted algorithms
+
+
+## Community db schema
+
+*Investigate overlap of `posts` table with SBDS generic*
+
+communities
+  account
+  type
+  followers
+
+members
+  community
+  account
+  is_admin
+  is_mod
+  is_approved
+  is_muted
+  title
+
+posts
+  id
+  parent_id (or parent_author + parent_permlink)
+  author
+  permlink
+  title
+  preview
+  community
+  is_pinned
+  is_muted
+  created_at
+  payout_at
+  rshares (important to update this whenever a vote is placed/changed. used for ranking)
+
+flags
+  community
+  account
+  comment
+  author
+  permlink
+
+mod_actions
+  account
+  action
+  params
