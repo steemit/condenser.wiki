@@ -415,7 +415,7 @@ communities
   bg_color
   bg_color2
 
-members
+community_members
   community
   account
   is_admin
@@ -424,7 +424,7 @@ members
   is_muted
   title
 
-posts
+community_posts
   id
   parent_id (or parent_author + parent_permlink)
   author
@@ -438,14 +438,14 @@ posts
   payout_at
   rshares (important to update this whenever a vote is placed/changed. used for ranking)
 
-flags
+community_flags
   community
   account
   comment
   author
   permlink
 
-mod_actions
+community_mod_actions
   account
   action
   params
