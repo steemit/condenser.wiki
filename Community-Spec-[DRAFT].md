@@ -335,8 +335,9 @@ If a post is edited to name a different community, this change will be ignored. 
      - pin/unpin post
      - mute/unmute user
      - mute/unmute post
- - public
+ - home
    - Main page (Posts list)
+ - trending/popular communities (+search)
 
 ## TODO
 
@@ -352,6 +353,7 @@ If a post is edited to name a different community, this change will be ignored. 
 - steemit.badtaste
 - steemit.abuse
 
+-----
 
 ## SBDS prep
 
@@ -399,10 +401,19 @@ Required metadata includes:
 
 *Investigate overlap of `posts` table with SBDS generic*
 
+```
 communities
   account
-  type
+  is_restricted
   followers
+  is_open_comment
+  name
+  about
+  description
+  language
+  is_nsfw
+  bg_color
+  bg_color2
 
 members
   community
@@ -438,3 +449,4 @@ mod_actions
   account
   action
   params
+```
