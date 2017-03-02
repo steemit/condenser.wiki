@@ -55,7 +55,7 @@ Communities are created by designating an account as a community. Each community
 
 ### Member Types
 
-1. Owner: holder of the community account's private `owner` key. Assigns admins.
+1. Owner: holder of the community account's private keys. Assigns admins.
 2. Admin: can edit admins and mods. Has mod powers.
 3. Mod: can remove posts, block users, add/remove contributors
 4. Contributor: in closed communities, an approved poster.
