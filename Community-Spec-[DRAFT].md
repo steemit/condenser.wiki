@@ -429,7 +429,7 @@ members
 
 posts
   id
-  parent_id (or parent_author + parent_permlink)
+  parent_id
   author
   permlink
   community
@@ -442,7 +442,7 @@ posts_cache
   title
   preview
   payout_at
-  rshares (important to update this whenever a vote is placed/changed. used for ranking)
+  rshares
 
 flags
   account_id
