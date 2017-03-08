@@ -73,8 +73,10 @@ Either type of community can be "followed" by any user.
 
 Admin settings
 
- - `type`: `restricted` or `public`
- - `public_comments`: for restricted communities, `on` means guests can comment
+ - `type`
+   - `public`
+   - `open-comment`: guests can comment but not post
+   - `restricted`: only approved members can post/comment
 
 Mod settings
 
@@ -151,21 +153,21 @@ Must be submitted by an *admin* or the community *owner* account.
 
  - there must remain at least 1 admin at all times
 
-#### Add moderator
+#### Add moderators
 
 ```
 ["addMods", {
   "community": <community>, 
-  "mods": [ <account>, ... ]
+  "accounts": [ <account>, ... ]
 }]
 ```
 
-#### Remove moderator
+#### Remove moderators
 
 ```
 ["removeMods", {
   "community": <community>, 
-  "mods": [ <account>, ... ]
+  "accounts": [ <account>, ... ]
 }]
 ```
 
@@ -189,9 +191,9 @@ Valid keys are `name`, `about`, `description`, `language`, `nsfw`.
 In restricted communities, gives topic-creation permission to the named accounts.
 
 ```
-["addPoster", {
+["addPosters", {
   "community": <community>, 
-  "posters": [ <account>, ... ]
+  "accounts": [ <account>, ... ]
 }]
 ```
 
@@ -200,7 +202,7 @@ In restricted communities, gives topic-creation permission to the named accounts
 ```
 ["removePosters", {
   "community": <community>, 
-  "posters": [ <account>, ... ]
+  "accounts": [ <account>, ... ]
 }]
 ```
 
@@ -211,7 +213,7 @@ Muting a user prevents their topics and comments from being shown in the communi
 ```
 ["muteUser", {
   "community": <community>, 
-  "user": <account>
+  "account": <account>
 }]
 ```
 
@@ -220,7 +222,7 @@ Muting a user prevents their topics and comments from being shown in the communi
 ```
 ["unmuteUser", {
   "community": <community>, 
-  "user": <account>
+  "account": <account>
 }]
 ```
 
@@ -233,7 +235,7 @@ Can be a topic or a comment.
   "community": <community>,
   "account": <account>,
   "permlink": <permlink>
-  "comment": <comment>
+  "notes": <comment>
 }]
 ```
 
@@ -244,7 +246,7 @@ Can be a topic or a comment.
   "community": <community>,
   "account": <account>,
   "permlink": <permlink>,
-  "comment": <comment>
+  "notes": <comment>
 }]
 ```
 
@@ -253,7 +255,7 @@ Can be a topic or a comment.
 ```
 ["setUserTitle", {
   "community": <community>,
-  "user": <account>,
+  "account": <account>,
   "title": <title>
 }]
 ```
@@ -402,51 +404,54 @@ Required metadata includes:
 *Investigate overlap of `posts` table with SBDS generic*
 
 ```
+accounts
+  id
+  name
+
 communities
-  account
-  is_restricted
-  followers
-  is_open_comment
+  account_id
+  type [0,1,2]
   name
   about
   description
   language
   is_nsfw
-  bg_color
-  bg_color2
+  settings
 
-community_members
-  community
-  account
+members
+  community_id
+  account_id
   is_admin
   is_mod
   is_approved
   is_muted
   title
 
-community_posts
+posts
   id
   parent_id (or parent_author + parent_permlink)
   author
   permlink
-  title
-  preview
   community
+  created_at
   is_pinned
   is_muted
-  created_at
+
+posts_cache
+  post_id
+  title
+  preview
   payout_at
   rshares (important to update this whenever a vote is placed/changed. used for ranking)
 
-community_flags
-  community
-  account
-  comment
-  author
-  permlink
+flags
+  account_id
+  post_id
+  notes
 
-community_mod_actions
-  account
+modlog
+  account_id
+  community_id
   action
   params
 ```
