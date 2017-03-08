@@ -226,6 +226,16 @@ Muting a user prevents their topics and comments from being shown in the communi
 }]
 ```
 
+#### Set user title
+
+```
+["setUserTitle", {
+  "community": <community>,
+  "account": <account>,
+  "title": <title>
+}]
+```
+
 #### Mute a post
 
 Can be a topic or a comment.
@@ -247,16 +257,6 @@ Can be a topic or a comment.
   "account": <account>,
   "permlink": <permlink>,
   "notes": <comment>
-}]
-```
-
-#### Set user title
-
-```
-["setUserTitle", {
-  "community": <community>,
-  "account": <account>,
-  "title": <title>
 }]
 ```
 
