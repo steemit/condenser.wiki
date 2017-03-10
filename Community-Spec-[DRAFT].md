@@ -138,7 +138,7 @@ Must be submitted by an *admin* or the community *owner* account.
 ```
 ["addAdmins", {
   "community": <community>, 
-  "admins": [ <account>, ... ]
+  "accounts": [ <account>, ... ]
 }]
 ```
 
@@ -147,7 +147,7 @@ Must be submitted by an *admin* or the community *owner* account.
 ```
 ["removeAdmins", {
   "community": <community>, 
-  "admins": [ <account>, ... ]
+  "accounts": [ <account>, ... ]
 }]
 ```
 
