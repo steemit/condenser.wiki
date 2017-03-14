@@ -1,5 +1,7 @@
 # Steemit Communities
 
+Implementation underway at [`hivemind` repository](https://github.com/steemit/hivemind)
+
 ## Overview
 
 As described in the *[Steemit 2017 Roadmap](https://steem.io/2017roadmap.pdf)*:
