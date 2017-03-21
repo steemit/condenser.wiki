@@ -339,6 +339,9 @@ If a post is edited to name a different community, this change will be ignored. 
      - pin/unpin post
      - mute/unmute user
      - mute/unmute post
+ - community
+   - basic params/settings reflected on UI
+   - post within a community
  - home
    - Main page (Posts list)
  - trending/popular communities (+search)
