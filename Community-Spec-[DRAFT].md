@@ -85,7 +85,7 @@ Mod settings
  - `name`: the name of this community (32 chars)
  - `about`: short blurb about this community (512 chars)
  - `description`: a blob of markdown to describe purpose, enumerate rules, etc. (5000 chars)
- - `language`: primary language. `en`, `es`, `ru`, etc
+ - `language`: primary language. `en`, `es`, `ru`, etc (https://en.wikipedia.org/wiki/ISO_639-3 ?)
  - `nsfw`: if this community is 18+, UI automatically tags all posts `nsfw`
  - `bg_color`: hex-encoded RGB value (e.g. `EEDDCC`)
  - `bg_color2`: hex-encoded RGB value, if provided, creates a gradient
