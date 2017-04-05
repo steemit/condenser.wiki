@@ -79,6 +79,8 @@ Admin settings
    - `public`
    - `open-comment`: guests can comment but not post
    - `restricted`: only approved members can post/comment
+ - `payment_split`: % of rewards which go to the community account. implement in 1.0, don't enforce until 1.1
+ - `admins`
 
 Mod settings
 
@@ -91,6 +93,7 @@ Mod settings
  - `bg_color2`: hex-encoded RGB value, if provided, creates a gradient
  - `comment_sort`: RESERVED - default sort/display method for comments (e.g. `votes`, `trending`, `age`, `forum`)
  - `display`: RESERVED - graphical layout in communities (version >1.0)
+ - `flag_text`: custom text for reporting content
 
 ## Operations
 
@@ -345,12 +348,6 @@ If a post is edited to name a different community, this change will be ignored. 
  - home
    - Main page (Posts list)
  - trending/popular communities (+search)
-
-## TODO
-
- - sharing of post revenue with community account
- - post size/type limits per community?
- - custom Flag Dropdown text
 
 -----
 
