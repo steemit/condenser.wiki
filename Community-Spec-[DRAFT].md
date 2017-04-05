@@ -362,30 +362,7 @@ If a post is edited to name a different community, this change will be ignored. 
 
 -----
 
-## SBDS prep
-
-As a first step and concept, we need to have SBDS handle basic feeds.
-
-SBDS should return all the metadata we need to render various post lists without us having to query steemd.
-
-Required metadata includes:
-
- - title
- - author
- - permlink
- - category (later, community)
- - net_rshares (must be up-to-date! we will use it to derive pending payout)
- - active_votes
-   - array of all votes: account, weight(%), rshares.
-   - OR, If not all votes, then aggregate stats, plus indication of current logged in user vote status
- - json_metadata
-   - specifically, we need preview img URL
- - post_preview
-   - requires us to clean & parse a post's body, perform certain transformations, and truncate it.
-   - a naive implementation can return first 1024 chars and we'll truncate it client-side
- - is_nsfw
- - comment_count (future: do not count comments by globally muted spam accounts)
-
+## SBDS
 
 #### SBDS - basic post feeds
 
