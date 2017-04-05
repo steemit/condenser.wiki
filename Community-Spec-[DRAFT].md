@@ -351,39 +351,10 @@ If a post is edited to name a different community, this change will be ignored. 
  - sharing of post revenue with community account
  - post size/type limits per community?
  - custom Flag Dropdown text
- - UI components to be created (tasks for designers)
-
-#### global/top-level moderation
-
-- steemit.dmca
-- steemit.illegal
-- steemit.badtaste
-- steemit.abuse
 
 -----
 
-## SBDS
-
-#### SBDS - basic post feeds
-
-1. Implement personalized "homepage" feed
-   - return posts from everyone you follow
-     - plus resteems by users you follow (should include their names in the response)
-   - sorted by creation date (OR *first* resteem date)
-
-2. Implement user public "blog" feed
-   - everything this user has posted
-     - plus everything they have resteemed
-
-
-#### SBDS - global content ranking feeds
-
- - Implement trending/new/hot/promoted algorithms
-
-
 ## Community db schema
-
-*Investigate overlap of `posts` table with SBDS generic*
 
 ```
 accounts
